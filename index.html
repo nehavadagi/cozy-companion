@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Neha's Cozy Companion 🐱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ffeef6; --bg2:#f1e9ff; --bg3:#e9fbf2;
+    --card:#ffffff; --pink:#ff92b8; --pink-d:#ff6fa3; --lav:#c8a8ff; --lav-d:#a97ff0;
+    --mint:#8fe3bd; --mint-d:#4fcf97; --amber:#ffcf7a; --text:#6d5b78; --muted:#a99bb3;
+    --soft:0 8px 24px rgba(180,140,200,.18); --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Quicksand','Segoe UI',system-ui,sans-serif;color:var(--text);
+    background:linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    min-height:100vh;padding-bottom:90px}
+  .wrap{max-width:760px;margin:0 auto;padding:16px}
+  h1,h2,h3{font-weight:700}
+  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--soft);padding:18px 20px;margin-bottom:16px}
+  .card h2{font-size:17px;color:var(--pink-d);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+  /* header + cat */
+  .top{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#fff0f6,#f3ecff);
+    border-radius:var(--r);box-shadow:var(--soft);padding:14px 18px;margin:6px 0 16px}
+  .top .hi{flex:1}
+  .top .hi .greet{font-size:20px;font-weight:700;color:var(--pink-d)}
+  .top .hi .date{font-size:12px;color:var(--muted)}
+  .catbox{position:relative;width:96px;height:96px;flex:none}
+  .cat{width:96px;height:96px;animation:float 4s ease-in-out infinite;cursor:pointer}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .eye{transform-origin:center;animation:blink 4.5s infinite}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  .tail{transform-origin:78px 78px;animation:wag 3s ease-in-out infinite}
+  @keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+  .bubble{position:absolute;top:-6px;right:104px;background:#fff;border:2px solid #ffd7e6;
+    border-radius:14px;padding:8px 12px;font-size:12px;max-width:190px;box-shadow:var(--soft);
+    color:var(--text);display:none}
+  .bubble.show{display:block;animation:pop .3s ease}
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  @media(max-width:560px){.bubble{position:static;max-width:none;margin-top:8px;right:auto}}
+
+  /* tabs */
+  .tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    box-shadow:0 -4px 18px rgba(180,140,200,.16);display:flex;justify-content:space-around;
+    padding:8px 4px;z-index:50;overflow-x:auto}
+  .tabs button{border:none;background:none;font-family:inherit;font-size:10px;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 6px;border-radius:12px;white-space:nowrap}
+  .tabs button .ic{font-size:19px}
+  .tabs button.active{color:var(--pink-d);background:#ffeef5}
+  section{display:none;animation:fade .3s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .pill{display:inline-block;background:#fff0f6;color:var(--pink-d);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;margin:3px 3px 0 0}
+  .quote{font-size:15px;line-height:1.6;color:var(--text)}
+  .ref{font-size:12px;color:var(--lav-d);font-weight:600;margin-top:6px}
+
+  /* checklist */
+  .check-item{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px dashed #f0e6f5;font-size:14px}
+  .check-item:last-child{border-bottom:none}
+  .check-item input{width:20px;height:20px;accent-color:var(--pink);cursor:pointer;flex:none}
+  .check-item.done label{text-decoration:line-through;color:var(--muted)}
+  .check-item .t{font-size:11px;color:var(--lav-d);font-weight:700;min-width:64px}
+  .progress{height:12px;background:#f2e9f7;border-radius:20px;overflow:hidden;margin:6px 0 4px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));width:0;transition:.4s}
+
+  input,select,textarea{font-family:inherit;font-size:14px;color:var(--text);border:2px solid #f0e6f5;
+    border-radius:14px;padding:10px 12px;outline:none;background:#fffafd;width:100%}
+  input:focus,select,textarea:focus{border-color:var(--pink)}
+  textarea{resize:vertical;min-height:90px}
+  .btn{background:linear-gradient(120deg,var(--pink),var(--pink-d));color:#fff;border:none;border-radius:14px;
+    padding:10px 18px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--soft)}
+  .btn.lav{background:linear-gradient(120deg,var(--lav),var(--lav-d))}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .btn.ghost{background:#fff0f6;color:var(--pink-d);box-shadow:none}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:1;min-width:0}
+  .row .btn{flex:none}
+
+  /* recipe cards */
+  .rec{background:#fffafd;border:2px solid #ffe4ef;border-radius:16px;padding:14px;margin-bottom:12px}
+  .rec h4{color:var(--pink-d);font-size:15px;margin-bottom:4px}
+  .rec .cal{float:right;background:#eafaf2;color:var(--mint-d);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700}
+  .rec p{font-size:13px;line-height:1.5;color:var(--text);margin-top:6px}
+  .rec .tag{font-size:11px;color:var(--lav-d);font-weight:700}
+
+  /* calories */
+  .calbig{font-size:34px;font-weight:700;color:var(--pink-d);text-align:center}
+  .calbig small{font-size:15px;color:var(--muted)}
+  .callist{margin-top:10px}
+  .cal-item{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px dashed #f0e6f5;font-size:14px}
+  .cal-item .x{color:var(--pink);cursor:pointer;font-weight:700;padding:0 6px}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th{background:#fbeff6;color:var(--pink-d);padding:8px 6px;text-align:left;font-size:12px;position:sticky}
+  td{padding:7px 6px;border-bottom:1px solid #f3ecf7;vertical-align:top}
+  td select{padding:5px 6px;border-radius:10px;font-size:12px}
+  .del{color:var(--pink);cursor:pointer;font-weight:700}
+  .scroll{overflow-x:auto}
+  .status-Target{color:#a97ff0}.status-Applied{color:#e59b3d}.status-Interview{color:#4fcf97}.status-Offer{color:#e5567f;font-weight:700}.status-Rejected{color:#c0b3c9}
+  .status-Todo{color:#a97ff0}.status-Doing{color:#e59b3d}.status-Done{color:#4fcf97}
+
+  .journal-entry{background:#fffafd;border:2px solid #efe4f7;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .journal-entry .jd{font-size:11px;color:var(--lav-d);font-weight:700;margin-bottom:4px}
+  .journal-entry .jt{font-size:14px;line-height:1.55;white-space:pre-wrap}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:14px}
+  .story{font-size:14px;line-height:1.7}
+  .heart{color:var(--pink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="hi">
+      <div class="greet" id="greet">Assalamu Alaikum, Neha 🌸</div>
+      <div class="date" id="today"></div>
+      <div style="margin-top:6px;font-size:12px;color:var(--muted)">Your kitty: <b id="petname" style="color:var(--lav-d);cursor:pointer" onclick="renamePet()">Mochi</b> <span style="font-size:10px">(tap to rename)</span></div>
+    </div>
+    <div class="catbox">
+      <div class="bubble" id="bubble"></div>
+      <svg class="cat" id="cat" viewBox="0 0 100 100" onclick="catTalk()">
+        <ellipse cx="50" cy="72" rx="26" ry="20" fill="#ffd7e6"/>
+        <path class="tail" d="M74 74 q22 4 16 -20 q-3 14 -16 12" fill="#ffc2d8"/>
+        <circle cx="50" cy="44" r="24" fill="#ffe1ec"/>
+        <polygon points="30,26 26,6 46,20" fill="#ffd0e0"/>
+        <polygon points="70,26 74,6 54,20" fill="#ffd0e0"/>
+        <polygon points="32,24 30,12 42,21" fill="#ff9ec0"/>
+        <polygon points="68,24 70,12 58,21" fill="#ff9ec0"/>
+        <ellipse class="eye" cx="41" cy="44" rx="4.2" ry="5.5" fill="#5b4a66"/>
+        <ellipse class="eye" cx="59" cy="44" rx="4.2" ry="5.5" fill="#5b4a66"/>
+        <circle cx="42.5" cy="42" r="1.4" fill="#fff"/>
+        <circle cx="60.5" cy="42" r="1.4" fill="#fff"/>
+        <ellipse cx="33" cy="52" rx="5" ry="3.4" fill="#ffb3cd" opacity=".7"/>
+        <ellipse cx="67" cy="52" rx="5" ry="3.4" fill="#ffb3cd" opacity=".7"/>
+        <path d="M47 51 q3 3 6 0" fill="none" stroke="#ff8fb1" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="48,50 52,50 50,53" fill="#ff8fb1"/>
+        <g stroke="#eAB"><line x1="22" y1="48" x2="34" y2="49" stroke="#f3c4d6" stroke-width="1.4"/>
+        <line x1="22" y1="53" x2="34" y2="53" stroke="#f3c4d6" stroke-width="1.4"/>
+        <line x1="78" y1="48" x2="66" y2="49" stroke="#f3c4d6" stroke-width="1.4"/>
+        <line x1="78" y1="53" x2="66" y2="53" stroke="#f3c4d6" stroke-width="1.4"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- TODAY -->
+  <section id="tab-today" class="active">
+    <div class="card">
+      <h2>🌷 A little light for today</h2>
+      <div class="quote" id="quote"></div>
+    </div>
+    <div class="card">
+      <h2>🌙 Islamic reminder</h2>
+      <div class="quote" id="reminder"></div>
+      <div class="ref" id="reminderRef"></div>
+    </div>
+    <div class="card">
+      <h2>✨ Sunnah for today</h2>
+      <div class="quote" id="sunnah"></div>
+    </div>
+    <div class="card">
+      <h2>💗 How's your heart?</h2>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">One line for your future self:</div>
+      <textarea id="quickJournal" placeholder="Today I feel..."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" onclick="saveQuick()">Save to journal 📖</button></div>
+    </div>
+  </section>
+
+  <!-- ROUTINE -->
+  <section id="tab-routine">
+    <div class="card">
+      <h2>✅ Today's routine</h2>
+      <div class="progress"><i id="routineBar"></i></div>
+      <div style="font-size:12px;color:var(--muted);text-align:right" id="routinePct">0% done</div>
+      <div id="routineList"></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Prayer times are approximate — adjust to your local timetable 🕌</div>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section id="tab-recipes">
+    <div class="card">
+      <h2>🍳 Healthy recipe ideas</h2>
+      <div id="recipeList"></div>
+    </div>
+  </section>
+
+  <!-- CALORIES -->
+  <section id="tab-cal">
+    <div class="card">
+      <h2>🥗 Calorie counter — goal 1500</h2>
+      <div class="calbig"><span id="calNow">0</span> <small>/ 1500 kcal</small></div>
+      <div class="progress"><i id="calBar"></i></div>
+      <div id="calMsg" style="text-align:center;font-size:13px;font-weight:600;margin-top:4px"></div>
+      <div style="margin-top:14px">
+        <select id="calQuick" onchange="quickFill()">
+          <option value="">— quick add a common food —</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="calName" placeholder="Food name">
+        <input id="calVal" type="number" placeholder="kcal" style="max-width:90px">
+        <button class="btn sm" onclick="addCal()">Add</button>
+      </div>
+      <div class="callist" id="calList"></div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section id="tab-journal">
+    <div class="card">
+      <h2>📖 My journal</h2>
+      <textarea id="journalText" placeholder="Write your heart out, dua, gratitude, worries — anything 💕"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn lav" onclick="addJournal()">Save entry</button></div>
+    </div>
+    <div class="card">
+      <h2>🌸 Past entries</h2>
+      <div id="journalList"></div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="tab-jobs">
+    <div class="card">
+      <h2>💼 Job dashboard</h2>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Add companies you're targeting or interviewing with 🎯</div>
+      <input id="jCompany" placeholder="Company" style="margin-bottom:6px">
+      <div class="row" style="margin-bottom:6px">
+        <input id="jRole" placeholder="Role">
+        <input id="jCountry" placeholder="Country">
+      </div>
+      <div class="row" style="margin-bottom:6px">
+        <select id="jStatus"><option>Target</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select>
+        <input id="jNext" placeholder="Next step / date">
+      </div>
+      <input id="jNotes" placeholder="Notes" style="margin-bottom:8px">
+      <button class="btn" onclick="addJob()">➕ Add job</button>
+    </div>
+    <div class="card">
+      <h2>📋 My applications</h2>
+      <div class="scroll"><table id="jobTable"><thead><tr><th>Company</th><th>Role</th><th>Country</th><th>Status</th><th>Next</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="empty" id="jobEmpty">No jobs yet — add your first one above 🌱</div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="tab-courses">
+    <div class="card">
+      <h2>📚 Course tracker</h2>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">MIM / ITSM / ServiceNow / anything you're learning ✨</div>
+      <input id="cName" placeholder="Course name" style="margin-bottom:6px">
+      <div class="row" style="margin-bottom:6px">
+        <input id="cPlat" placeholder="Platform (ServiceNow, Udemy...)">
+        <select id="cStatus"><option>Todo</option><option>Doing</option><option>Done</option></select>
+      </div>
+      <input id="cNotes" placeholder="Notes / target date" style="margin-bottom:8px">
+      <button class="btn lav" onclick="addCourse()">➕ Add course</button>
+    </div>
+    <div class="card">
+      <h2>🎓 My learning</h2>
+      <div class="scroll"><table id="courseTable"><thead><tr><th>Course</th><th>Platform</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="empty" id="courseEmpty">Add a course to begin 🌸</div>
+    </div>
+  </section>
+
+  <!-- IMAN -->
+  <section id="tab-iman">
+    <div class="card">
+      <h2>📖 Story of the day</h2>
+      <div class="story" id="storyTitle" style="font-weight:700;color:var(--pink-d);margin-bottom:6px"></div>
+      <div class="story" id="storyBody"></div>
+    </div>
+    <div class="card">
+      <h2>🤲 Dua for ease</h2>
+      <div class="quote" id="dua"></div>
+    </div>
+    <div class="card">
+      <h2>🌿 Sunnah habits to sprinkle in</h2>
+      <div id="sunnahList"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="tabs">
+  <button class="active" data-tab="today"><span class="ic">🌸</span>Today</button>
+  <button data-tab="routine"><span class="ic">✅</span>Routine</button>
+  <button data-tab="recipes"><span class="ic">🍳</span>Recipes</button>
+  <button data-tab="cal"><span class="ic">🥗</span>Calories</button>
+  <button data-tab="journal"><span class="ic">📖</span>Journal</button>
+  <button data-tab="jobs"><span class="ic">💼</span>Jobs</button>
+  <button data-tab="courses"><span class="ic">📚</span>Courses</button>
+  <button data-tab="iman"><span class="ic">🌙</span>Iman</button>
+</div>
+
+<script>
+/* ---------- storage helpers ---------- */
+const S = {get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},
+           set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const today = new Date().toISOString().slice(0,10);
+const dayIndex = Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
+
+/* ---------- content ---------- */
+const quotes=[
+ "You are doing so much better than you think. 🌸",
+ "Small steps every single day become a whole journey. ✨",
+ "You don't have to do it all today — just the next kind thing.",
+ "Your worth was never tied to an outcome. You are already enough. 💕",
+ "Rest is productive too. A soft heart still moves mountains.",
+ "One prayer, one meal, one application — that's a good day.",
+ "Be gentle with yourself; you're growing through what you're going through. 🌷",
+ "Trust the timing of your life. What's yours won't pass you by.",
+ "Breathe. You've survived every hard day so far. 💫",
+ "Progress, not perfection, sweet girl.",
+ "The effort is yours; the results are Allah's. Do your part and exhale.",
+ "You are allowed to want more and to be at peace right now.",
+ "Even on slow days, you are still moving forward. 🐾",
+ "Your future self is so proud of the you who kept going.",
+ "Softness is not weakness. You are strong AND gentle. 🎀"];
+const reminders=[
+ {t:"“Indeed, with hardship comes ease.”",r:"Qur'an 94:6"},
+ {t:"“Allah does not burden a soul beyond what it can bear.”",r:"Qur'an 2:286"},
+ {t:"“And whoever relies upon Allah — He is sufficient for him.”",r:"Qur'an 65:3"},
+ {t:"“Verily, in the remembrance of Allah do hearts find rest.”",r:"Qur'an 13:28"},
+ {t:"“So remember Me; I will remember you.”",r:"Qur'an 2:152"},
+ {t:"“The most beloved deeds to Allah are the most consistent, even if small.”",r:"Bukhari & Muslim"},
+ {t:"“Make things easy and do not make them difficult.”",r:"Bukhari"},
+ {t:"“Whoever treads a path seeking knowledge, Allah makes easy for him a path to Paradise.”",r:"Muslim"},
+ {t:"“Be in this world as if you were a stranger or a traveller.”",r:"Bukhari"},
+ {t:"“Allah is gentle and loves gentleness in all matters.”",r:"Bukhari & Muslim"},
+ {t:"“Your Lord has not forsaken you, nor does He hate you.”",r:"Qur'an 93:3"},
+ {t:"“And He found you lost and guided you.”",r:"Qur'an 93:7"},
+ {t:"“Call upon Me; I will respond to you.”",r:"Qur'an 40:60"},
+ {t:"“Do not lose hope in the mercy of Allah.”",r:"Qur'an 39:53"},
+ {t:"“Patience is at the first strike.”",r:"Bukhari"}];
+const sunnahDay=[
+ "Start every task with 'Bismillah' — small barakah, big difference. 🌟",
+ "Smile at someone today — the Prophet ﷺ said a smile is charity. 😊",
+ "Drink your water sitting down, in three sips. 💧",
+ "Recite Ayat al-Kursi after your prayers for protection. 🕌",
+ "Say 'SubhanAllah, Alhamdulillah, Allahu Akbar' 33× after salah.",
+ "Give a little sadaqah today, even the smallest amount. 🤍",
+ "Make dua for someone else — angels say 'and for you the same'.",
+ "Eat a date if you can — a blessed Sunnah food. 🌴",
+ "Sleep on your right side and recite your night adhkar. 🌙",
+ "Keep your tongue moist with 'Astaghfirullah' between tasks."];
+const stories=[
+ {t:"🐋 Prophet Yunus (AS)",b:"When Prophet Yunus was in the darkness of the whale's belly, he called out: 'La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin.' Allah heard him and rescued him. The lesson: no darkness is too deep for Allah's mercy, and no dua is ever wasted. When you feel trapped, call on Him."},
+ {t:"🌾 Prophet Ayyub (AS)",b:"Prophet Ayyub lost his health, wealth, and family, yet never complained — only saying, 'Harm has touched me, and You are the Most Merciful.' Allah restored everything and more. The lesson: patience is not passive; it is a quiet, powerful trust that Allah's plan is better than ours."},
+ {t:"🏜️ Hajar (RA) & the Sa'i",b:"Left in the barren valley of Makkah with baby Ismail, Hajar ran between Safa and Marwa seven times searching for water — trusting Allah while doing her utmost. Then Zamzam sprang forth. The lesson we still honour in Hajj: tie your camel AND trust Allah. Effort and reliance, together."},
+ {t:"🐕 The thirsty dog",b:"A man found a dog dying of thirst, climbed into a well, filled his shoe with water, and gave it to the dog. Allah forgave all his sins for that one act of mercy. The lesson: no kindness is too small, and Allah's mercy can enter through the tiniest door."},
+ {t:"👑 Prophet Yusuf (AS)",b:"Thrown in a well, sold, imprisoned unjustly — yet Yusuf rose to lead Egypt and forgave those who wronged him. 'No blame upon you today.' The lesson: your hardest chapters may be the very path to your greatest rise. Stay patient and stay good."},
+ {t:"🕳️ The three in the cave",b:"Three men were trapped in a cave by a boulder. Each begged Allah using their most sincere good deed — honouring parents, guarding against sin, returning a worker's wages. With each dua, the boulder moved, until they walked free. The lesson: your quiet good deeds are a treasure you can call on."},
+ {t:"🔥 Prophet Ibrahim (AS)",b:"Thrown into a blazing fire for his faith, Ibrahim said 'Hasbunallahu wa ni'mal wakeel' — Allah is sufficient for us. Allah commanded the fire: 'Be cool and peaceful.' The lesson: when the world feels like it's burning, sincere trust in Allah turns fire into safety."},
+ {t:"🌙 The night journey of gratitude",b:"The Prophet ﷺ would stand in prayer until his feet swelled. When asked why, when he was already forgiven, he said: 'Should I not be a grateful servant?' The lesson: worship isn't only for asking — it's a love language of gratitude, in ease and hardship alike."}];
+const duas=[
+ "“Allahumma inni a'udhu bika minal-hammi wal-hazan.” — O Allah, I seek refuge in You from anxiety and grief. 🤍",
+ "“Hasbunallahu wa ni'mal wakeel.” — Allah is sufficient for us, and the best Disposer of affairs.",
+ "“Rabbi ishrah li sadri wa yassir li amri.” — My Lord, expand my chest and ease my task. 🌸",
+ "“Allahumma la sahla illa ma ja'altahu sahla.” — O Allah, nothing is easy except what You make easy.",
+ "“Ya Hayyu ya Qayyum, bi rahmatika astagheeth.” — O Ever-Living, O Sustainer, by Your mercy I seek help."];
+const sunnahHabits=["Use miswak / brush before prayer","Sleep early, rise for Tahajjud","Say Bismillah before eating, eat with your right hand","Drink water sitting, in three sips","Smile — it is sadaqah","Recite morning & evening adhkar","Give a little charity daily","Make dua for others","Keep good, uplifting company","Say Alhamdulillah often","Eat dates (an odd number)","Take a short midday nap (Qailulah)"];
+const recipes=[
+ {n:"Masala Oats",c:220,tag:"Breakfast",p:"Sauté onion, tomato & mixed veg in ½ tsp oil. Add ½ cup oats + 1 cup water, turmeric, salt, chilli. Simmer 5 min. Finish with coriander + lemon."},
+ {n:"Veg Omelette + Toast",c:250,tag:"Breakfast",p:"2 eggs whisked with chopped onion, tomato, capsicum, salt & pepper. Cook in minimal oil. Serve with 1 multigrain toast."},
+ {n:"Moong Dal Chilla",c:200,tag:"Breakfast",p:"Blend soaked moong dal with ginger, chilli, salt. Spread thin on non-stick pan, top with onion+coriander, flip till golden. Eat with curd."},
+ {n:"Greek Yogurt Bowl",c:210,tag:"Breakfast",p:"1 cup thick curd/greek yogurt + chopped fruit + a few almonds/walnuts + a drizzle of honey (optional)."},
+ {n:"Dal + Roti + Salad",c:400,tag:"Lunch",p:"2 phulka roti + 1 bowl dal + a big fresh salad + curd. Simple, filling, balanced."},
+ {n:"Grilled Chicken + Brown Rice",c:420,tag:"Lunch",p:"Curd-marinated grilled chicken (turmeric, chilli, ginger-garlic, lemon) + ½ cup brown rice + sautéed veg."},
+ {n:"Rajma / Chana Bowl",c:380,tag:"Lunch",p:"1 bowl rajma or chana + small portion rice + salad + a squeeze of lemon. High protein & fibre."},
+ {n:"Paneer Bhurji + Roti",c:390,tag:"Lunch",p:"Crumbled paneer sautéed with onion, tomato, capsicum, spices in little oil + 1–2 roti + salad."},
+ {n:"Veg Soup + Grilled Protein",c:280,tag:"Dinner",p:"Clear veg soup + grilled chicken or paneer + a fresh salad. Light, warm, weight-friendly."},
+ {n:"Moong Dal + 1 Roti",c:300,tag:"Dinner",p:"Light moong dal + 1 roti + a stir-fried sabzi. Easy on digestion for a good night's sleep."},
+ {n:"Egg Curry (light) + Salad",c:320,tag:"Dinner",p:"2 boiled eggs in a light tomato-onion gravy (minimal oil) + salad. Skip the rice for dinner."},
+ {n:"Tofu/Paneer Stir-fry",c:290,tag:"Dinner",p:"Paneer/tofu stir-fried with colourful veg, garlic, soy/lemon. Protein + veg, low carb."},
+ {n:"Sprouts Chaat",c:150,tag:"Snack",p:"Boiled/steamed sprouts + chopped onion, tomato, cucumber, lemon, chaat masala. Crunchy & filling."},
+ {n:"Roasted Chana / Nuts",c:160,tag:"Snack",p:"A small handful of roasted chana or mixed nuts. Perfect for the 4pm dip."},
+ {n:"Buttermilk / Fruit",c:90,tag:"Snack",p:"A glass of spiced buttermilk, or one fruit (apple/orange/guava). Refreshing & light."}];
+const quickFoods=[["1 Roti",70],["1 Egg",70],["Dal (1 bowl)",150],["Rice (1 cup)",200],["Brown rice (½ cup)",110],["Chicken breast 100g",165],["Paneer 100g",265],["Curd (1 cup)",100],["Oats ½ cup",150],["Apple",95],["Banana",105],["Almonds (10)",70],["Buttermilk",40],["Sabzi (1 bowl)",120],["Salad bowl",50],["Tea w/ milk+sugar",90],["Roasted chana (30g)",120]];
+const catLines=["You've got this, habibti! 🐾","Don't forget to drink water 💧","Proud of you today ✨","One dua at a time 🤲","Take a deep breath, I'm here 💕","Did you smile today? 😊","Small steps count! 🌸","Rest when you need to 🌙","Allah is with the patient 🤍","You're doing amazing 🎀"];
+
+/* ---------- routine ---------- */
+const routine=[
+ ["3:30","Wake + Tahajjud + dua 🌙"],["4:00","Quran / dhikr"],["4:40","Fajr + adhkar"],
+ ["5:10","Light workout / walk 🏃‍♀️"],["6:00","Job block #1 (applications)"],["7:00","Breakfast 🍳"],
+ ["7:30","Course block (ServiceNow/ITIL) 📚"],["10:00","Job block #2 (country rotation)"],
+ ["12:35","Dhuhr"],["1:00","Lunch 🥗"],["1:30","Power nap 😴"],["2:00","Interview prep / follow-ups"],
+ ["4:00","Asr"],["4:15","ServiceNow hands-on practice 💻"],["6:50","Maghrib"],["7:00","Dinner (light) 🌿"],
+ ["8:00","Isha"],["8:30","Journal + plan tomorrow 📖"],["9:30","Sleep 🌙"]];
+
+/* ---------- render today ---------- */
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('quote').textContent=quotes[dayIndex%quotes.length];
+document.getElementById('reminder').textContent=reminders[dayIndex%reminders.length].t;
+document.getElementById('reminderRef').textContent="— "+reminders[dayIndex%reminders.length].r;
+document.getElementById('sunnah').textContent=sunnahDay[dayIndex%sunnahDay.length];
+document.getElementById('storyTitle').textContent=stories[dayIndex%stories.length].t;
+document.getElementById('storyBody').textContent=stories[dayIndex%stories.length].b;
+document.getElementById('dua').textContent=duas[dayIndex%duas.length];
+document.getElementById('sunnahList').innerHTML=sunnahHabits.map(h=>'<div class="check-item"><span>🌿</span><label>'+h+'</label></div>').join('');
+document.getElementById('petname').textContent=S.get('petname','Mochi');
+
+/* recipes */
+document.getElementById('recipeList').innerHTML=recipes.map(r=>
+ '<div class="rec"><span class="cal">'+r.c+' kcal</span><h4>'+r.n+'</h4><span class="tag">'+r.tag+'</span><p>'+r.p+'</p></div>').join('');
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+});
+
+/* ---------- routine tracker ---------- */
+function renderRoutine(){
+  const done=S.get('routine_'+today,[]);
+  const el=document.getElementById('routineList');
+  el.innerHTML=routine.map((r,i)=>
+   '<div class="check-item '+(done.includes(i)?'done':'')+'"><input type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleR('+i+')"><span class="t">'+r[0]+'</span><label>'+r[1]+'</label></div>').join('');
+  const pct=Math.round(done.length/routine.length*100);
+  document.getElementById('routineBar').style.width=pct+'%';
+  document.getElementById('routinePct').textContent=pct+'% done';
+}
+function toggleR(i){let d=S.get('routine_'+today,[]);d.includes(i)?d=d.filter(x=>x!==i):d.push(i);S.set('routine_'+today,d);renderRoutine();if(d.length===routine.length)catTalk("MashaAllah! Full day complete! 🎉");}
+renderRoutine();
+
+/* ---------- calories ---------- */
+const qsel=document.getElementById('calQuick');
+quickFoods.forEach(f=>{const o=document.createElement('option');o.value=f[1];o.textContent=f[0]+' — '+f[1]+' kcal';o.dataset.name=f[0];qsel.appendChild(o);});
+function quickFill(){const o=qsel.selectedOptions[0];if(o.value){document.getElementById('calName').value=o.dataset.name;document.getElementById('calVal').value=o.value;}}
+function addCal(){const n=document.getElementById('calName').value.trim();const v=parseInt(document.getElementById('calVal').value);if(!n||!v)return;let d=S.get('cal_'+today,[]);d.push({n,v});S.set('cal_'+today,d);document.getElementById('calName').value='';document.getElementById('calVal').value='';qsel.value='';renderCal();}
+function delCal(i){let d=S.get('cal_'+today,[]);d.splice(i,1);S.set('cal_'+today,d);renderCal();}
+function renderCal(){
+  const d=S.get('cal_'+today,[]);const tot=d.reduce((a,b)=>a+b.v,0);
+  document.getElementById('calNow').textContent=tot;
+  const pct=Math.min(100,Math.round(tot/1500*100));
+  const bar=document.getElementById('calBar');bar.style.width=pct+'%';
+  bar.style.background=tot>1500?'linear-gradient(90deg,#ff9a9a,#ff6f6f)':tot>1200?'linear-gradient(90deg,#ffcf7a,#ffb347)':'linear-gradient(90deg,#8fe3bd,#4fcf97)';
+  const msg=document.getElementById('calMsg');
+  msg.textContent=tot>1500?('Over by '+(tot-1500)+' — gently pull back tomorrow 💛'):(tot>=1200?'Nearly there — you have '+(1500-tot)+' kcal left ✨':(1500-tot)+' kcal left for today 🌸');
+  msg.style.color=tot>1500?'#e5567f':'#8a7a94';
+  document.getElementById('calList').innerHTML=d.map((x,i)=>'<div class="cal-item"><span>'+x.n+'</span><span>'+x.v+' kcal <span class="x" onclick="delCal('+i+')">✕</span></span></div>').join('')||'<div class="empty">Nothing logged yet 🍽️</div>';
+}
+renderCal();
+
+/* ---------- journal ---------- */
+function addJournal(){const t=document.getElementById('journalText').value.trim();if(!t)return;let j=S.get('journal',[]);j.unshift({d:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),t});S.set('journal',j);document.getElementById('journalText').value='';renderJournal();catTalk("Saved to your journal 📖💕");}
+function saveQuick(){const t=document.getElementById('quickJournal').value.trim();if(!t)return;let j=S.get('journal',[]);j.unshift({d:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),t});S.set('journal',j);document.getElementById('quickJournal').value='';renderJournal();catTalk("Kept safe for you 🤍");}
+function delJournal(i){if(!confirm('Delete this entry?'))return;let j=S.get('journal',[]);j.splice(i,1);S.set('journal',j);renderJournal();}
+function renderJournal(){const j=S.get('journal',[]);document.getElementById('journalList').innerHTML=j.map((e,i)=>'<div class="journal-entry"><div class="jd">'+e.d+' <span class="del" style="float:right" onclick="delJournal('+i+')">delete</span></div><div class="jt">'+e.t.replace(/</g,'&lt;')+'</div></div>').join('')||'<div class="empty">Your entries will bloom here 🌷</div>';}
+renderJournal();
+
+/* ---------- jobs ---------- */
+function addJob(){const c=document.getElementById('jCompany').value.trim();if(!c)return;let j=S.get('jobs',[]);j.push({c,role:document.getElementById('jRole').value.trim(),country:document.getElementById('jCountry').value.trim(),status:document.getElementById('jStatus').value,next:document.getElementById('jNext').value.trim(),notes:document.getElementById('jNotes').value.trim()});S.set('jobs',j);['jCompany','jRole','jCountry','jNext','jNotes'].forEach(id=>document.getElementById(id).value='');renderJobs();catTalk("Added! One step closer 🎯");}
+function delJob(i){let j=S.get('jobs',[]);j.splice(i,1);S.set('jobs',j);renderJobs();}
+function setJobStatus(i,v){let j=S.get('jobs',[]);j[i].status=v;S.set('jobs',j);renderJobs();}
+function renderJobs(){const j=S.get('jobs',[]);const tb=document.querySelector('#jobTable tbody');
+  document.getElementById('jobEmpty').style.display=j.length?'none':'block';
+  document.getElementById('jobTable').style.display=j.length?'table':'none';
+  tb.innerHTML=j.map((x,i)=>{const opts=['Target','Applied','Interview','Offer','Rejected'].map(o=>'<option '+(o===x.status?'selected':'')+'>'+o+'</option>').join('');
+  return '<tr><td><b>'+x.c+'</b></td><td>'+x.role+'</td><td>'+x.country+'</td><td><select class="status-'+x.status+'" onchange="setJobStatus('+i+',this.value)">'+opts+'</select></td><td>'+x.next+'</td><td>'+x.notes+'</td><td><span class="del" onclick="delJob('+i+')">✕</span></td></tr>';}).join('');
+}
+renderJobs();
+
+/* ---------- courses ---------- */
+function addCourse(){const n=document.getElementById('cName').value.trim();if(!n)return;let c=S.get('courses',[]);c.push({n,plat:document.getElementById('cPlat').value.trim(),status:document.getElementById('cStatus').value,notes:document.getElementById('cNotes').value.trim()});S.set('courses',c);['cName','cPlat','cNotes'].forEach(id=>document.getElementById(id).value='');renderCourses();catTalk("New goal added! 📚✨");}
+function delCourse(i){let c=S.get('courses',[]);c.splice(i,1);S.set('courses',c);renderCourses();}
+function setCourseStatus(i,v){let c=S.get('courses',[]);c[i].status=v;S.set('courses',c);renderCourses();}
+function renderCourses(){const c=S.get('courses',[]);const tb=document.querySelector('#courseTable tbody');
+  document.getElementById('courseEmpty').style.display=c.length?'none':'block';
+  document.getElementById('courseTable').style.display=c.length?'table':'none';
+  tb.innerHTML=c.map((x,i)=>{const opts=['Todo','Doing','Done'].map(o=>'<option '+(o===x.status?'selected':'')+'>'+o+'</option>').join('');
+  return '<tr><td><b>'+x.n+'</b></td><td>'+x.plat+'</td><td><select class="status-'+x.status+'" onchange="setCourseStatus('+i+',this.value)">'+opts+'</select></td><td>'+x.notes+'</td><td><span class="del" onclick="delCourse('+i+')">✕</span></td></tr>';}).join('');
+}
+/* seed a few courses first time */
+if(S.get('courses',null)===null){S.set('courses',[{n:'ServiceNow CSA',plat:'Now Learning (free)',status:'Todo',notes:'#1 priority – free dev instance'},{n:'AWS Solutions Architect – Associate',plat:'AWS',status:'Doing',notes:'Finish it'},{n:'ITIL 4 Specialist – CDS',plat:'PeopleCert',status:'Todo',notes:'Incident/Problem depth'}]);}
+renderCourses();
+
+/* ---------- cat ---------- */
+function catTalk(msg){const b=document.getElementById('bubble');b.textContent=msg||(S.get('petname','Mochi')+': '+catLines[Math.floor(Math.random()*catLines.length)]);b.classList.add('show');clearTimeout(window._bt);window._bt=setTimeout(()=>b.classList.remove('show'),4000);}
+function renamePet(){const n=prompt('Name your kitty friend 🐱',S.get('petname','Mochi'));if(n&&n.trim()){S.set('petname',n.trim());document.getElementById('petname').textContent=n.trim();catTalk('Yay! I love my name 💕');}}
+setTimeout(()=>catTalk(),1500);
+setInterval(()=>{if(Math.random()<.5)catTalk();},60000);
+</script>
+</body>
+</html>
